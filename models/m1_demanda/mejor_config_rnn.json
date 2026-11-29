@@ -2,7 +2,7 @@
   "nombre": "rnn",
   "presupuesto": 30,
   "n_configuraciones": 30,
-  "tiempo_total_s": 921.033,
+  "tiempo_total_s": 1008.515,
   "familia": "rnn",
   "semilla_busqueda": 2026,
   "criterio": "menor MASE medio en orígenes semanales de VALIDACIÓN; desempate por pinball escalada",
@@ -10,56 +10,9 @@
   "configuraciones": [
     {
       "rank": 1,
-      "indice_busqueda": 26,
-      "muestra": {
-        "window": 56,
-        "units": 64,
-        "dropout": 0.06235648247158012,
-        "weight_decay": 1.012523502488203e-05,
-        "lr": 0.0021950999417064626,
-        "batch_size": 256,
-        "route_embedding_dim": 4,
-        "cell": "gru",
-        "hidden": 64,
-        "rnn_layers": 2
-      },
-      "hp": {
-        "window": 56,
-        "layers": 2,
-        "units": 64,
-        "regularization": {
-          "dropout": 0.06235648247158012,
-          "weight_decay": 1.012523502488203e-05
-        },
-        "lr": 0.0021950999417064626,
-        "batch_size": 256,
-        "epochs": 200,
-        "patience": 15,
-        "route_embedding_dim": 4,
-        "quantile": 0.9,
-        "quantile_weight": 1.0,
-        "optimizer": "adam",
-        "rnn": {
-          "cell": "gru",
-          "hidden": 64,
-          "layers": 2
-        },
-        "horizon": 30
-      },
-      "metricas_validacion": {
-        "mase": 0.8567700031451247,
-        "mae": 251.16900438799905,
-        "cobertura": 0.9127090301003344,
-        "pinball_escalada": 0.19916968236584573,
-        "val_perdida": 1.0046313085160037
-      },
-      "n_parametros": 103204
-    },
-    {
-      "rank": 2,
       "indice_busqueda": 21,
       "muestra": {
-        "window": 56,
+        "window": 84,
         "units": 128,
         "dropout": 0.10313566380056831,
         "weight_decay": 0.00011651561105775636,
@@ -71,7 +24,7 @@
         "rnn_layers": 1
       },
       "hp": {
-        "window": 56,
+        "window": 84,
         "layers": 2,
         "units": 128,
         "regularization": {
@@ -94,13 +47,60 @@
         "horizon": 30
       },
       "metricas_validacion": {
-        "mase": 0.8716667785650752,
-        "mae": 258.7684388023555,
-        "cobertura": 0.9374581939799331,
-        "pinball_escalada": 0.20499647006092095,
-        "val_perdida": 1.0054082131541517
+        "mase": 0.8249981365595115,
+        "mae": 246.7213666118507,
+        "cobertura": 0.931438127090301,
+        "pinball_escalada": 0.19547273561746636,
+        "val_perdida": 1.003135781467154
       },
       "n_parametros": 116218
+    },
+    {
+      "rank": 2,
+      "indice_busqueda": 26,
+      "muestra": {
+        "window": 84,
+        "units": 64,
+        "dropout": 0.06235648247158012,
+        "weight_decay": 1.012523502488203e-05,
+        "lr": 0.0021950999417064626,
+        "batch_size": 256,
+        "route_embedding_dim": 4,
+        "cell": "gru",
+        "hidden": 64,
+        "rnn_layers": 2
+      },
+      "hp": {
+        "window": 84,
+        "layers": 2,
+        "units": 64,
+        "regularization": {
+          "dropout": 0.06235648247158012,
+          "weight_decay": 1.012523502488203e-05
+        },
+        "lr": 0.0021950999417064626,
+        "batch_size": 256,
+        "epochs": 200,
+        "patience": 15,
+        "route_embedding_dim": 4,
+        "quantile": 0.9,
+        "quantile_weight": 1.0,
+        "optimizer": "adam",
+        "rnn": {
+          "cell": "gru",
+          "hidden": 64,
+          "layers": 2
+        },
+        "horizon": 30
+      },
+      "metricas_validacion": {
+        "mase": 0.8276660109828671,
+        "mae": 249.75659716551917,
+        "cobertura": 0.8769230769230769,
+        "pinball_escalada": 0.1907960470070465,
+        "val_perdida": 1.0049956738584858
+      },
+      "n_parametros": 103204
     }
   ]
 }

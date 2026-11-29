@@ -1,11 +1,11 @@
 {
   "familia": "rnn",
-  "config_final_rank": 1,
+  "config_final_rank": 2,
   "semilla_guardada": 2046,
   "n_configuraciones_final": 2,
-  "segundos_total": 2186.691165875003,
+  "segundos_total": 3407.003290667024,
   "hp": {
-    "window": 56,
+    "window": 84,
     "layers": 2,
     "units": 64,
     "regularization": {

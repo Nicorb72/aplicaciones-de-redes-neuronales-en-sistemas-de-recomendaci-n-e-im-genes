@@ -2,7 +2,7 @@
   "nombre": "mlp",
   "presupuesto": 30,
   "n_configuraciones": 30,
-  "tiempo_total_s": 156.691,
+  "tiempo_total_s": 144.083,
   "familia": "mlp",
   "semilla_busqueda": 2026,
   "criterio": "menor MASE medio en orígenes semanales de VALIDACIÓN; desempate por pinball escalada",
@@ -12,7 +12,7 @@
       "rank": 1,
       "indice_busqueda": 1,
       "muestra": {
-        "window": 56,
+        "window": 84,
         "units": 128,
         "dropout": 0.053205957546914595,
         "weight_decay": 9.085616637549491e-05,
@@ -23,7 +23,7 @@
         "use_cal_hist": false
       },
       "hp": {
-        "window": 56,
+        "window": 84,
         "layers": 3,
         "units": 128,
         "regularization": {
@@ -47,41 +47,41 @@
         "horizon": 30
       },
       "metricas_validacion": {
-        "mase": 0.8530243971596478,
-        "mae": 253.5058971392271,
-        "cobertura": 0.9438127090301003,
-        "pinball_escalada": 0.1942320253133157,
-        "val_perdida": 1.0054120382829421
+        "mase": 0.8591679894137256,
+        "mae": 262.2949930758779,
+        "cobertura": 0.9217391304347826,
+        "pinball_escalada": 0.1985087552193871,
+        "val_perdida": 1.0077203868496711
       },
-      "n_parametros": 152292
+      "n_parametros": 155876
     },
     {
       "rank": 2,
-      "indice_busqueda": 17,
+      "indice_busqueda": 24,
       "muestra": {
         "window": 56,
-        "units": 64,
-        "dropout": 0.12085004265887217,
-        "weight_decay": 0.00019865935651521179,
-        "lr": 0.000380401319983023,
-        "batch_size": 64,
-        "route_embedding_dim": 3,
-        "layers": 2,
-        "use_cal_hist": false
+        "units": 128,
+        "dropout": 0.06495705048383955,
+        "weight_decay": 2.1923706569214704e-06,
+        "lr": 0.001089061576214976,
+        "batch_size": 128,
+        "route_embedding_dim": 2,
+        "layers": 3,
+        "use_cal_hist": true
       },
       "hp": {
         "window": 56,
-        "layers": 2,
-        "units": 64,
+        "layers": 3,
+        "units": 128,
         "regularization": {
-          "dropout": 0.12085004265887217,
-          "weight_decay": 0.00019865935651521179
+          "dropout": 0.06495705048383955,
+          "weight_decay": 2.1923706569214704e-06
         },
-        "lr": 0.000380401319983023,
-        "batch_size": 64,
+        "lr": 0.001089061576214976,
+        "batch_size": 128,
         "epochs": 200,
         "patience": 15,
-        "route_embedding_dim": 3,
+        "route_embedding_dim": 2,
         "quantile": 0.9,
         "quantile_weight": 1.0,
         "optimizer": "adam",
@@ -90,17 +90,17 @@
           "hidden": 32,
           "layers": 1
         },
-        "use_cal_hist": false,
+        "use_cal_hist": true,
         "horizon": 30
       },
       "metricas_validacion": {
-        "mase": 0.9181433345547878,
-        "mae": 274.53534462204743,
-        "cobertura": 0.9424749163879599,
-        "pinball_escalada": 0.2077151999237913,
-        "val_perdida": 1.0099499573312853
+        "mase": 0.8735494043043699,
+        "mae": 258.64864734662416,
+        "cobertura": 0.9183946488294314,
+        "pinball_escalada": 0.20563175382585647,
+        "val_perdida": 1.0063776036642655
       },
-      "n_parametros": 63770
+      "n_parametros": 345552
     }
   ]
 }

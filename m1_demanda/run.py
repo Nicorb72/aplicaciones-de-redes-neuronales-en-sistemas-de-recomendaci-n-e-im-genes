@@ -143,6 +143,20 @@ def _baselines_evaluados(cfg_m1: dict, cfg_datos: dict, panel) -> tuple[pd.DataF
     return pd.DataFrame(filas), hor, cob
 
 
+def presupuestos_declarados(cfg_m1: dict, familias) -> dict:
+    """Configuraciones DISTINTAS exploradas por modelo, para la tabla de comparación justa.
+
+    Ingenuo: 0 hiperparámetros. GLM: 1 configuración. Redes: ``search.budget`` de la búsqueda vigente más las
+    configuraciones de búsquedas anteriores que no están en ella (``search.previous_only_configs``).
+    """
+    s = cfg_m1["search"]
+    previas = s.get("previous_only_configs", {})
+    out = {"ingenuo": 0, "glm": 1}
+    for f in familias:
+        out[f] = int(s["budget"]) + int(previas.get(f, 0))
+    return out
+
+
 def modo_final(args, cfg_m1: dict, cfg_datos: dict, cfg_global: dict) -> Path:
     """30 semillas por configuración final, tabla de comparación justa, figuras y modelo guardado para la app."""
     from common.seeds import lista_semillas
@@ -156,7 +170,7 @@ def modo_final(args, cfg_m1: dict, cfg_datos: dict, cfg_global: dict) -> Path:
     device = elegir_dispositivo(args.device)
 
     todas, extras, finales = [], {"horizonte": [], "ruta": []}, {}
-    presupuestos = {"ingenuo": 0, "glm": 1}
+    presupuestos = presupuestos_declarados(cfg_m1, familias)
     for fam in familias:
         tabla, ex, mejor, info = correr_familia(fam, cfg_m1, cfg_datos, panel, semillas, device, verbose=True,
                                                 top_k=args.top_k)
@@ -166,7 +180,6 @@ def modo_final(args, cfg_m1: dict, cfg_datos: dict, cfg_global: dict) -> Path:
         for k in extras:
             extras[k].append(ex[k])
         finales[fam] = info
-        presupuestos[fam] = int(cfg_m1["search"]["budget"])
 
     semillas_df = pd.concat(todas, ignore_index=True)
     from m1_demanda.final import elegir_familia_final, escribir_modelo_final

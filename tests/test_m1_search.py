@@ -54,9 +54,24 @@ def test_distribuciones_cubren_el_rango(cfg_m1):
     ms = sr.muestras(cfg_m1, "mlp", 400, semilla=0)
     lr = np.array([m["lr"] for m in ms])
     assert lr.min() < 1e-3 < lr.max() and lr.min() >= 3e-4 and lr.max() <= 1e-2
-    assert {m["window"] for m in ms} == {28, 56} and {m["layers"] for m in ms} == {1, 2, 3}
+    assert {m["window"] for m in ms} == {28, 56, 84} and {m["layers"] for m in ms} == {1, 2, 3}
     # loguniform: la mediana geométrica queda cerca de √(a·b), no de (a+b)/2
     assert np.exp(np.median(np.log(lr))) == pytest.approx(np.sqrt(3e-4 * 1e-2), rel=0.25)
+
+
+def test_las_ventanas_de_busqueda_se_pueden_usar_en_produccion(cfg_m1, panel):
+    """Toda ventana del espacio de búsqueda debe tener historial válido en el origen de producción en casi todas
+    las rutas; si no, la red ganadora no podría pronosticar en la app (H-M1-14: 90 y 112 días dejan 0 de 10).
+
+    Se tolera que falle UNA ruta: Duitama → Sogamoso tiene un hueco en enero de 2026 y usa el respaldo del ingenuo.
+    """
+    from m1_demanda.train import cfg_con_ventana
+
+    prod = vt.origen_produccion(panel)
+    n_rutas = len(panel.rutas)
+    for w in cfg_m1["search"]["common"]["window"]["choice"]:
+        v = vt.construir_ventanas(panel, cfg_con_ventana(cfg_m1, int(w)), [prod], con_objetivo=False)
+        assert len(v) >= n_rutas - 1, f"la ventana {w} deja solo {len(v)} de {n_rutas} rutas con historial en producción"
 
 
 def test_distribucion_invalida():
@@ -147,7 +162,7 @@ def test_guardado_de_resultados(corrida, cfg_datos, tmp_path, monkeypatch):
     assert len(d["configuraciones"]) == cfg["search"]["top_k"] == 2
     c1, c2 = d["configuraciones"]
     assert c1["rank"] == 1 and c1["metricas_validacion"]["mase"] <= c2["metricas_validacion"]["mase"]
-    assert c1["hp"]["window"] in (28, 56) and "regularization" in c1["hp"]
+    assert c1["hp"]["window"] in (28, 56, 84) and "regularization" in c1["hp"]
     assert tabla["mase"].min() == pytest.approx(c1["metricas_validacion"]["mase"])
     monkeypatch.setattr(sr, "MODELOS", tmp_path / "modelos")
     assert sr.cargar_mejores("mlp")[0]["rank"] == 1

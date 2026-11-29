@@ -301,19 +301,31 @@ def tabla_arquitectura(pron, ejemplo) -> pd.DataFrame:
     for n_, t in zip(nombres_in, ejemplo):
         nota = " (no se usa)" if (n_ == "cal_hist" and not usa_cal_hist) else ""
         entradas.append({"capa": f"entrada: {n_}{nota}", "tipo": "tensor", "salida": forma_con_n(t), "parametros": 0})
-    return pd.DataFrame(entradas + filas)
+    # Pasos sin módulo propio que el lector necesita ver: qué parte del codificador recurrente se usa y cuántos números
+    # entran al tronco (concatenación del estado/historial, el calendario futuro y el embedding de la ruta).
+    filas_ok = []
+    for f in filas:
+        if f["capa"] == "codificador":
+            f = {**f, "salida": f"{f['salida']}; se usa el estado final (N, {modelo.codificador.hidden_size})"}
+        if f["capa"] == "tronco.0":
+            filas_ok.append({"capa": "concatenación de entradas", "tipo": "concat",
+                             "salida": f"(N, {modelo.tronco[0].in_features})", "parametros": 0})
+        filas_ok.append(f)
+    return pd.DataFrame(entradas + filas_ok)
 
 
 def fig_arquitectura(tabla: pd.DataFrame, familia: str, descripcion: str, total: int):
-    fig, ax = plt.subplots(figsize=(9.5, 0.42 * len(tabla) + 1.9))
-    ax.axis("off")
+    import textwrap
+
     filas = [[r.capa, r.tipo, r.salida, f"{r.parametros:,}"] for r in tabla.itertuples()]
     filas.append(["TOTAL entrenables", "", "", f"{total:,}"])
-    t = ax.table(cellText=filas, colLabels=["Capa", "Tipo", "Forma de salida (N = lote)", "Parámetros"], loc="center",
-                 cellLoc="left", colLoc="left", colWidths=[0.30, 0.20, 0.32, 0.18])
+    fig, ax = plt.subplots(figsize=(11.0, 0.33 * (len(filas) + 1) + 1.1))
+    ax.axis("off")
+    # La tabla ocupa todo el eje (sin espacio en blanco) y el título va justo encima.
+    t = ax.table(cellText=filas, colLabels=["Capa", "Tipo", "Forma de salida (N = lote)", "Parámetros"],
+                 bbox=[0, 0, 1, 1], cellLoc="left", colLoc="left", colWidths=[0.26, 0.11, 0.49, 0.14])
     t.auto_set_font_size(False)
     t.set_fontsize(8.5)
-    t.scale(1, 1.35)
     for (i, j), c in t.get_celld().items():
         c.set_edgecolor(figuras.GRIS_CLARO)
         if i == 0:
@@ -321,7 +333,8 @@ def fig_arquitectura(tabla: pd.DataFrame, familia: str, descripcion: str, total:
             c.set_text_props(fontweight="bold")
         if i == len(filas):
             c.set_text_props(fontweight="bold")
-    ax.set_title(f"Arquitectura de la red final ({familia}): {descripcion}", fontsize=9.5, fontweight="bold", loc="left")
+    ax.set_title(textwrap.fill(f"Arquitectura de la red final ({familia}): {descripcion}", 105), fontsize=9.5,
+                 fontweight="bold", loc="left")
     fig.tight_layout()
     return fig
 

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Registrar errores del agente en hallucination_hunt.md",
+      "trigger": "UserPromptSubmit",
+      "description": "En cada mensaje del usuario, recuerda al agente que, si el usuario señala un error suyo o el agente descubre uno propio, debe registrarlo en docs/hallucination_hunt.md con el formato existente.",
+      "action": {
+        "type": "agent",
+        "prompt": "Registro de errores (docs/hallucination_hunt.md): si en este turno el usuario señala que te equivocaste, o tú mismo descubres que una respuesta, código, dato o afirmación tuya anterior era incorrecta (alucinación, dato inventado o desactualizado, bug, suposición falsa), añade una entrada al final de la sección del módulo correspondiente en docs/hallucination_hunt.md. Si no hubo error, no hagas nada ni lo menciones.\n\nAntes de escribir, lee el archivo y sigue exactamente su formato:\n### H-<MÓDULO>-<n>. <Título corto> (categoría: <Código | Datos del mundo real | Normativa | Matemática | Referencias | ...>)\n1. **Prompt:** el prompt del usuario que originó el error, literal o resumido con fidelidad.\n2. **Respuesta de la IA:** lo que respondiste o generaste, citado literalmente cuando sea posible (archivo y línea si es código).\n3. **Cómo se sospechó:** quién lo detectó y qué lo delató.\n4. **Evidencia:** prueba concreta y verificable (salida de un comando, mensaje de error, test, fuente primaria con cita). No inventes evidencia; si aún no la tienes, obténla o márcala como pendiente.\n5. **Corrección:** qué se cambió y dónde (archivos, tests).\n6. **Lección:** regla general para no repetir el error.\n\nUsa el siguiente número libre para el módulo, escribe en español, no modifiques entradas existentes y avisa al usuario en una línea que agregaste la entrada."
+      }
+    }
+  ]
+}

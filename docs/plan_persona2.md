@@ -174,8 +174,8 @@ El texto del enunciado se extrajo del PDF el 2026-11-22 y está en el repositori
 |---|---|---|---|
 | 1 | Despachos y vehículos por ruta y día; fórmula justificada; efecto de ±10 % de demanda y parámetro más influyente | ✅ | `fleet.py`, `sensitivity.py`, `m1_sensibilidad.csv`, `m1_sensibilidad_flota.png` |
 | 2 | Conductores con jornada máxima, **descansos** y ausentismo; normativa desde fuente oficial | 🟡 descansos agregados (CST art. 172, 6 de 7 días); Ley 2101 verificada en fuentes secundarias, **falta contrastar con el texto oficial** | `drivers.py`, `configs/m1_operacion.yaml` |
-| 3 | Valor del pronóstico: pasajeros sin atender y **vehículos-día sobrantes** con la mejor red y el mejor baseline; decisión según costo relativo; ¿justifica la red su complejidad? | 🟡 tablas y figuras listas con las redes finales (`m1_valor_pronostico.csv`); **falta redactar la discusión** | `forecast_value.py`, `valor.py` |
-| 4 | Temporada alta: vehículos **y conductores** adicionales; recomendación propia/arrendada/convenio | 🟡 vehículos y conductores adicionales calculados (`m1_temporada_alta.csv`); **falta la recomendación propia/arrendada/convenio** (decisión de negocio a redactar) | `peak_season.py` |
+| 3 | Valor del pronóstico: pasajeros sin atender y **vehículos-día sobrantes** con la mejor red y el mejor baseline; decisión según costo relativo; ¿justifica la red su complejidad? | ✅ tablas, figuras y discusión (`m1_valor_pronostico.csv`; `docs/m1_discusion_y_flota.md`, sec. 2) | `forecast_value.py`, `valor.py` |
+| 4 | Temporada alta: vehículos **y conductores** adicionales; recomendación propia/arrendada/convenio | ✅ vehículos y conductores adicionales (`m1_temporada_alta.csv`) y recomendación por capas propia/arrendada/convenio (`docs/m1_discusion_y_flota.md`, sec. 3; depende de supuestos [S] y de precios que la empresa debe aportar) | `peak_season.py` |
 | — | Limitaciones: origen vs vía, sentido de regreso, demanda censurada | ✅ en el código y los docs; ⏳ redacción final en el reporte | `docs/math_foundations.md` §3, `m1_censura_indicios.csv` |
 
 ### Fundamentación matemática y figuras mínimas
@@ -195,11 +195,11 @@ El texto del enunciado se extrajo del PDF el 2026-11-22 y está en el repositori
 | Requisito | Estado |
 |---|---|
 | Mismos datos y particiones para todos los modelos | ✅ |
-| Presupuesto de búsqueda explícito: configuraciones y tiempo de cómputo | ✅ `m1_busqueda_*.json` (MLP 30 en 157 s; RNN 30 en 921 s) |
+| Presupuesto de búsqueda explícito: configuraciones y tiempo de cómputo | ✅ Dos búsquedas por familia (ver sección 12). **Total explorado: MLP 46 configuraciones distintas en 301 s (60 entrenamientos); GRU 41 en 1.930 s (60 entrenamientos); GLM 1.** Búsqueda vigente (ventana en {28, 56, 84}): MLP 144 s, GRU 1.009 s. Tablas de la primera: `reports/tables/historial/` |
 | 30 semillas por configuración final: media, desviación, mejor y peor | ✅ MLP y GRU, 2 configuraciones cada una (`m1_semillas_*.csv`, `m1_comparacion.csv`) |
 | Número de parámetros entrenables | ✅ `m1_comparacion.csv` |
 | Figuras comunes: arquitectura, curvas de aprendizaje, resultados de la búsqueda, cajas de las 30 semillas | ✅ MLP y GRU |
-| Discusión: ¿qué aportó la red frente al modelo de referencia? (métricas, variabilidad, costo, interpretabilidad, negocio) | ⏳ se escribe con los resultados finales |
+| Discusión: ¿qué aportó la red frente al modelo de referencia? (métricas, variabilidad, costo, interpretabilidad, negocio) | ✅ `docs/m1_discusion_y_flota.md`, sec. 2 (el resultado es mixto: pierde en MASE, gana en MAE, RMSE y pinball de test; el GLM vuelve a ganar en `post_hueco`) |
 | Cacería de la alucinación: ≥ 5 hallazgos con prompt literal, ≥ 1 por módulo, ≥ 3 categorías | 🟡 8 hallazgos del Módulo 1 + 1 verificación; el prompt se resumió en lugar de ser literal (ver nota); **falta M2 y M3** (otras personas) |
 | Sección de uso de IA | ✅ `docs/ai_usage.md` (parte de la Persona 2) |
 | Todo corre con un solo comando; parámetros por YAML o CLI; demo < 2 minutos | ✅ `make demo-m1` (3 s) |
@@ -215,3 +215,33 @@ El texto del enunciado se extrajo del PDF el 2026-11-22 y está en el repositori
 4. **Con los costos supuestos, planear con P90 no compensa** (cuantil óptimo ≈ 0,72, no 0,90): conclusión que depende de supuestos [S] y se presenta con su barrido de costos.
 5. **Parámetros normativos**: solo la jornada semanal (Ley 2101), el máximo de conducción (Convenio 153, **sin confirmar su ratificación**), el SMMLV 2026 y el descanso semanal (CST art. 172) llevan fuente; capacidades, tiempos de viaje, ocupación y costos son supuestos declarados.
 6. **Se agregaron** tramos de horizonte, descansos, vehículos-día sobrantes, tabla de arquitectura, curvas de aprendizaje y cajas de semillas, que el plan original no incluía y el enunciado exige.
+
+## 12. Experimento de ventana: `[28, 56]` frente a `[28, 56, 84]`
+
+**Motivo.** En la primera búsqueda (ventana en `{28, 56}`) las dos mejores configuraciones de cada familia eligieron 56, el borde del espacio. Se agregó 84 para ver si las redes mejoran con más historial. El límite es 89 días: diciembre de 2025 no tiene datos y una ventana de 90 días o más deja 0 de 10 rutas con historial válido en el origen de producción (H-M1-14).
+
+**Presupuesto real.** Cada búsqueda fue de 30 entrenamientos por familia, pero entre las dos se exploraron más configuraciones distintas: de las 30 de la segunda, 14 (MLP) y 19 (GRU) repiten una configuración de la primera, y 16 (MLP) y 11 (GRU) son nuevas. Total: MLP 30 + 16 = **46** configuraciones distintas, GRU 30 + 11 = **41**. Esto es lo que debe declararse en la comparación con el GLM, que recibió 1 configuración (regla de comparación justa del enunciado). El modelo final se elige solo con la segunda búsqueda, siempre con validación.
+
+**Diseño.** Misma semilla de búsqueda y el mismo número de entrenamientos (30 por familia). El generador aleatorio conserva el resto del flujo: las 30 configuraciones nuevas tienen **idénticos todos los hiperparámetros salvo la ventana**, y las que conservan la misma ventana reproducen el MASE anterior exactamente (diferencia 0,0). Es una comparación pareada, no dos búsquedas independientes. Copia de los resultados anteriores: `~/backup_m1_v1_ventana_28_56` (fuera del repositorio).
+
+**Búsqueda (1 semilla por configuración, MASE de validación).**
+
+| Familia | Ventana | Configuraciones | Mejor | Mediana |
+|---|---|---|---|---|
+| MLP | 28 / 56 / 84 | 12 / 9 / 9 | 0,922 / 0,874 / **0,859** | 1,058 / 0,997 / **0,931** |
+| GRU | 28 / 56 / 84 | 16 / 7 / 7 | 0,906 / 0,885 / **0,825** | 0,997 / 0,920 / **0,916** |
+
+Al pasar de 56 a 84 con los demás hiperparámetros iguales, el MASE de validación mejoró en 6 de 9 configuraciones de la MLP (−0,014 en promedio) y en 7 de 7 de la GRU (−0,035).
+
+**Comparación controlada con 30 semillas** (misma configuración, solo cambia la ventana de 56 a 84):
+
+| | Validación | Prueba | Post-hueco |
+|---|---|---|---|
+| MLP | 0,854 → 0,847 (p = 0,18) | 0,891 → 0,897 (p = 0,13) | 0,915 → 0,923 (p = 0,048)* |
+| GRU | 0,858 → **0,836** (p = 0,0002) | 0,907 → 0,905 (p = 0,73) | 0,924 → 0,920 (p = 0,25) |
+
+\* Son 6 contrastes (2 familias × 3 particiones) y los orígenes se solapan; con una corrección por comparaciones múltiples (p. ej. Bonferroni, umbral 0,05/6 ≈ 0,008) solo la mejora de la GRU en validación (p = 0,0002) se sostiene. El p = 0,048 de la MLP en post-hueco indica una tendencia a empeorar, no un efecto establecido.
+
+**Conclusión (con lo que se midió).** Una ventana de 84 días mejora a la GRU en validación de forma estadísticamente clara, pero **esa mejora no se traslada a prueba ni a post-hueco**, y a la MLP no le aporta. Ninguna red supera al GLM en prueba (0,884): con la configuración final de cada familia, 6 de 30 semillas de la MLP y 1–2 de 30 de la GRU lo superan; en post-hueco, ninguna.
+
+**Cambio del modelo servido.** La red final pasó a ser la **GRU con ventana 84** (MASE de validación 0,836 frente a 0,847 de la MLP; antes era la MLP). En el origen de producción, Duitama → Sogamoso usa el respaldo del ingenuo por el hueco de enero de 2026 y la advertencia lo indica.

@@ -1,7 +1,7 @@
 {
   "familia": "rnn",
   "hp": {
-    "window": 56,
+    "window": 84,
     "layers": 2,
     "units": 64,
     "regularization": {
@@ -57,10 +57,10 @@
     "familia": "rnn",
     "semilla": 2046,
     "dispositivo": "cpu",
-    "mejor_epoca": 112,
-    "mejor_val_perdida": 1.0011457622712705,
-    "epocas_corridas": 127,
+    "mejor_epoca": 76,
+    "mejor_val_perdida": 1.00199504038003,
+    "epocas_corridas": 91,
     "n_parametros": 103204,
-    "segundos_entrenamiento": 129.82279754101182
+    "segundos_entrenamiento": 131.95342841703678
   }
 }

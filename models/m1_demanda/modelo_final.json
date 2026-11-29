@@ -1,15 +1,15 @@
 {
-  "familia": "mlp",
-  "config_rank": 1,
-  "mase_val_media": 0.853934863191337,
+  "familia": "rnn",
+  "config_rank": 2,
+  "mase_val_media": 0.836472343044893,
   "por_familia": {
     "mlp": {
       "config_rank": 1,
-      "mase_val_media": 0.853934863191337
+      "mase_val_media": 0.8469956848643985
     },
     "rnn": {
-      "config_rank": 1,
-      "mase_val_media": 0.8575663740267649
+      "config_rank": 2,
+      "mase_val_media": 0.836472343044893
     }
   },
   "criterio": "menor MASE medio de VALIDACIÓN entre las 30 semillas de la configuración final de cada familia"

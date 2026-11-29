@@ -33,6 +33,35 @@ def test_la_eleccion_usa_solo_validacion_aunque_prueba_diga_otra_cosa():
     assert set(e["por_familia"]) == {"mlp", "rnn"} and e["por_familia"]["rnn"]["config_rank"] == 1
 
 
+def test_presupuesto_declarado_suma_las_busquedas_previas():
+    """El esfuerzo real de búsqueda = entrenamientos de la búsqueda vigente + configuraciones solo de las previas."""
+    from m1_demanda.run import presupuestos_declarados
+
+    cfg = {"search": {"budget": 30, "previous_only_configs": {"mlp": 16, "rnn": 11}}}
+    assert presupuestos_declarados(cfg, ["mlp", "rnn"]) == {"ingenuo": 0, "glm": 1, "mlp": 46, "rnn": 41}
+    sin_previas = {"search": {"budget": 30}}
+    assert presupuestos_declarados(sin_previas, ["mlp"]) == {"ingenuo": 0, "glm": 1, "mlp": 30}
+
+
+def test_el_presupuesto_declarado_coincide_con_las_tablas_de_busqueda():
+    """Las cifras de configs/m1_demanda.yaml se pueden verificar con las dos búsquedas guardadas en el repositorio."""
+    from common.config_loader import cargar_yaml
+    from m1_demanda.data.utils import RAIZ
+
+    cfg = cargar_yaml("configs/m1_demanda.yaml")["search"]
+    metricas = {"mase", "mae", "cobertura", "pinball_escalada", "val_perdida", "tiempo_s", "n_parametros", "epocas",
+                "mejor_epoca", "semilla", "particion", "indice"}
+    for fam in ("mlp", "rnn"):
+        vieja = pd.read_csv(RAIZ / f"reports/tables/historial/m1_busqueda_{fam}_v1_ventana_28_56.csv")
+        nueva = pd.read_csv(RAIZ / f"reports/tables/m1_busqueda_{fam}.csv")
+        cols = [c for c in nueva.columns if c in vieja.columns and c not in metricas]
+        kv = set(map(tuple, vieja[cols].astype(str).to_numpy()))
+        kn = set(map(tuple, nueva[cols].astype(str).to_numpy()))
+        assert len(nueva) == cfg["budget"] == 30
+        assert len(kv - kn) == cfg["previous_only_configs"][fam]
+        assert len(kv | kn) == cfg["budget"] + cfg["previous_only_configs"][fam]
+
+
 def test_la_eleccion_respeta_la_configuracion_final_indicada():
     t = _tabla({("mlp", 1): (0.85, 1.0), ("mlp", 2): (0.90, 1.0), ("rnn", 1): (0.88, 1.0)})
     e = fi.elegir_familia_final(t, infos={"mlp": {"config_final_rank": 2}, "rnn": {"config_final_rank": 1}})

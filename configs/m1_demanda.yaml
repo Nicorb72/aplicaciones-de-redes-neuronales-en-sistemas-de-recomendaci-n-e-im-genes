@@ -95,8 +95,22 @@ rnn:
 search:
   budget: 30
   top_k: 2
+  # Declaración del esfuerzo REAL de búsqueda (regla de comparación justa del enunciado). Hubo dos búsquedas de
+  # `budget` entrenamientos por familia: la primera con window en {28, 56} y la segunda, vigente, con {28, 56, 84}.
+  # `previous_only_configs` = configuraciones de la búsqueda anterior que NO están en la vigente (su resultado no se
+  # usa para elegir el modelo final, pero se exploraron). Total de configuraciones distintas exploradas =
+  # budget + previous_only_configs: MLP 30 + 16 = 46 y GRU 30 + 11 = 41 (60 entrenamientos de búsqueda cada una;
+  # 301 s y 1.930 s). Cifras verificables con reports/tables/historial/. Poner en 0 si no hubo búsquedas previas.
+  previous_only_configs: {mlp: 16, rnn: 11}
   common:
-    window: {choice: [28, 56]}
+    # Longitud del historial en días (múltiplos de 7: semanas completas). 28 es el mínimo (level_days = 28 y los
+    # 4 rezagos semanales del GLM). La primera búsqueda usó [28, 56] y las mejores configuraciones de las dos
+    # familias eligieron 56, el borde del espacio; por eso se agrega 84. LÍMITE: con los datos actuales el tramo
+    # continuo más largo antes del origen de producción (2026-03-31) son 89 días (diciembre de 2025 no tiene
+    # datos), así que una ventana de 90 días o más no se puede usar en producción. Con 84, Duitama → Sogamoso
+    # (hueco del 8 al 23 de enero de 2026) usa el respaldo del ingenuo. Lo comprueba
+    # tests/test_m1_search.py::test_las_ventanas_de_busqueda_se_pueden_usar_en_produccion.
+    window: {choice: [28, 56, 84]}
     units: {choice: [32, 64, 128]}
     dropout: {uniform: [0.0, 0.3]}
     weight_decay: {loguniform: [1.0e-6, 1.0e-3]}

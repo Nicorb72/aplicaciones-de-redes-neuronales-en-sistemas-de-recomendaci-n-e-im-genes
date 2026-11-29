@@ -1,7 +1,7 @@
 {
   "familia": "mlp",
   "hp": {
-    "window": 56,
+    "window": 84,
     "layers": 3,
     "units": 128,
     "regularization": {
@@ -56,12 +56,12 @@
   ],
   "meta": {
     "familia": "mlp",
-    "semilla": 2026,
+    "semilla": 2038,
     "dispositivo": "cpu",
-    "mejor_epoca": 54,
-    "mejor_val_perdida": 1.0040255939245843,
-    "epocas_corridas": 69,
-    "n_parametros": 152292,
-    "segundos_entrenamiento": 9.559326833026716
+    "mejor_epoca": 68,
+    "mejor_val_perdida": 1.0041074949791269,
+    "epocas_corridas": 83,
+    "n_parametros": 155876,
+    "segundos_entrenamiento": 9.098877790966071
   }
 }

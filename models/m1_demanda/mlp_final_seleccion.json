@@ -1,11 +1,11 @@
 {
   "familia": "mlp",
   "config_final_rank": 1,
-  "semilla_guardada": 2026,
+  "semilla_guardada": 2038,
   "n_configuraciones_final": 2,
-  "segundos_total": 479.9832666250004,
+  "segundos_total": 457.76401108299615,
   "hp": {
-    "window": 56,
+    "window": 84,
     "layers": 3,
     "units": 128,
     "regularization": {
