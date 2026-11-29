@@ -94,6 +94,7 @@ class NeuralRecommendationSystem:
 
         self.losses = []
         self.val_history = []
+        self.val_positive_losses = []  # val.csv contiene solo positivos
 
         self.best_epoch = None
         self.best_ndcg = None
@@ -396,6 +397,7 @@ class NeuralRecommendationSystem:
 
         self.losses = []
         self.val_history = []
+        self.val_positive_losses = []  # val.csv contiene solo positivos
 
         self.best_epoch = None
         self.best_ndcg = None
@@ -442,6 +444,24 @@ class NeuralRecommendationSystem:
                 self.model.eval()
 
                 with torch.no_grad():
+
+                    # val.csv contiene únicamente interacciones positivas.
+                    # Esta pérdida mide el ajuste a positivos retenidos;
+                    # NO es comparable directamente con la BCE de train,
+                    # que incluye positivos y negativos observados.
+                    val_entradas = self.codificar(
+                        val["UserID"].tolist(),
+                        val["ItemID"].tolist()
+                    )
+                    val_etiquetas = torch.tensor(
+                        val["Positiva"].astype(float).to_numpy(),
+                        dtype=torch.float32
+                    )
+                    val_logits = self.model(*val_entradas)
+                    val_positive_loss = float(
+                        criterion(val_logits, val_etiquetas).item()
+                    )
+                    self.val_positive_losses.append(val_positive_loss)
 
                     metricas, _ = evaluar_modelo(
                         self,
@@ -641,6 +661,9 @@ def guardar_resultados_entrenamiento(
     historial = pd.DataFrame({
         "Epoch": epocas,
         "TrainLoss": sistema.losses,
+        "ValPositiveLoss": sistema.val_positive_losses
+        if sistema.val_positive_losses
+        else [float("nan")] * len(epocas),
         "ValNDCG": sistema.val_history
         if sistema.val_history
         else [float("nan")] * len(epocas)
@@ -775,6 +798,34 @@ def guardar_resultados_entrenamiento(
     print("\nHISTORIAL Y FIGURAS GUARDADOS")
     print("Historial:", ruta_historial)
     print("Figura pérdida:", ruta_loss)
+
+    if sistema.val_positive_losses:
+        fig, ax = plt.subplots(figsize=(9, 5))
+        ax.plot(epocas, sistema.losses, label="BCE entrenamiento (positivos + negativos)")
+        ax.plot(
+            epocas, sistema.val_positive_losses,
+            label="BCE validación (solo positivos)",
+        )
+        if sistema.best_epoch is not None:
+            ax.axvline(
+                sistema.best_epoch, linestyle="--", color="green",
+                label=f"Mejor época según NDCG: {sistema.best_epoch}",
+            )
+        ax.axvline(
+            len(epocas), linestyle=":", color="red",
+            label=f"Parada del entrenamiento: {len(epocas)}",
+        )
+        ax.set_title("Pérdidas por época (con distribuciones distintas)")
+        ax.set_xlabel("Época")
+        ax.set_ylabel("BCEWithLogitsLoss")
+        ax.grid(alpha=0.25)
+        ax.legend()
+        fig.tight_layout()
+        ruta_comparacion = FIGURES / f"fig_m3_14_train_val_positive_loss_{sufijo}.png"
+        fig.savefig(ruta_comparacion, dpi=300, bbox_inches="tight")
+        plt.close(fig)
+        print("Figura pérdidas de entrenamiento y validación:", ruta_comparacion)
+        print("AVISO: val.csv solo tiene positivos; no compare directamente ambas BCE.")
 
     if sistema.val_history:
         print("Figura NDCG:", ruta_ndcg)
