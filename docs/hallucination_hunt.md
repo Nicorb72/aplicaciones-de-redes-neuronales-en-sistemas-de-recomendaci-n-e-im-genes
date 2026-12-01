@@ -1,6 +1,6 @@
 # Búsqueda de alucinaciones
 
-## Módulo 1 — Datos (Persona 1)
+## Módulo 1 — Datos 
 
 Herramienta: Claude Code (modelo Claude Opus 5.5), sesión del 2026-11-21.
 Prompt general de la sesión (literal): *"Ayudame a hacer este trabajo [enunciado del Trabajo 3] teniendo en cuenta que yo soy la persona 1 en la reparticion, basandote en las clases … y todo va a quedar en este repo"*.
@@ -37,7 +37,7 @@ Prompt general de la sesión (literal): *"Ayudame a hacer este trabajo [enunciad
 5. **Corrección:** se añadió una regla de "caída extrema" (< 15 % de la mediana del mismo día de la semana) que se aplica incluso cerca de eventos, excepto en los propios festivos y el 24/31-dic.
 6. **Lección:** las reglas de limpieza se validan mirando los casos que marcan **y** los que dejan pasar, ruta por ruta, en vez de confiar en una regla que "suena razonable".
 
-## Módulo 1 — Modelos y operación (Persona 2)
+## Módulo 1 — Modelos y operación 
 
 Herramienta: Kiro (agente de IA del IDE), modelos Claude Opus 5.5 (planificación) y Claude Sonnet 5.5 (implementación), sesión del 2026-11-22.
 Prompts generales de la sesión (resumidos con fidelidad): (1) *"Actúa como planificador técnico… soy la Persona 2… NO escribas código todavía: genera solo un plan"* con el alcance de baselines, redes, operación e interfaces del Módulo 1; (2) *"Implement this plan"* con el plan aprobado (`docs/plan_persona2.md`).
@@ -154,3 +154,19 @@ Prompts generales de la sesión (resumidos con fidelidad): (1) *"Actúa como pla
 4. **Evidencia:** `reports/tables/m1_comparacion.csv`, partición `test` (media de 30 semillas): MAE GLM 258,9 frente a 253,4 (MLP cfg1), 248,2 (MLP cfg2) y 251,9 (GRU cfg2); RMSE GLM 431,0 frente a 412,3, 412,5 y 406,0; pinball escalada GLM 0,243 frente a 0,225, 0,226 y 0,227. Por ruta (`m1_metricas_*.csv`), Bogotá → Girardot tiene MASE 0,76 en el GLM y 0,46 a 0,48 en las redes. En `post_hueco` el GLM sí es mejor en las tres métricas (MASE 0,871 frente a 0,920 y 0,923; MAE 248,5 frente a 257,0 y 260,9).
 5. **Corrección:** el resultado correcto es mixto: las redes pierden por poco en MASE y ganan en MAE, RMSE y pinball de test, y pierden en `post_hueco`. Así quedó en `docs/m1_discusion_y_flota.md` (sec. 2) y en `docs/plan_persona2.md`. No cambió ningún código ni tabla.
 6. **Lección:** una métrica agregada que promedia rutas con el mismo peso no resume el resultado; antes de afirmar que un modelo "no supera" a otro hay que comparar todas las métricas de la tabla, la partición `post_hueco` y el desglose por ruta.
+
+
+## Módulo 3 — Sistema de recomendación
+
+Herramienta: ChatGPT, durante el desarrollo y la revisión del recomendador neuronal C5.
+
+### V-M3-1. Comparación de pérdidas BCE sobre conjuntos con distinta composición (categoría: Matemática / Conceptos — metodología de evaluación)
+
+> El prompt y la respuesta siguientes son reconstrucciones simuladas del problema metodológico. La evidencia experimental corresponde al trabajo realizado, pero el intercambio no es una transcripción auténtica. Esta entrada se registra como verificación metodológica y no se cuenta como hallazgo confirmado de alucinación.
+
+1. **Prompt (reconstrucción):** «¿Cómo puedo graficar y comparar la pérdida BCE de entrenamiento y validación de mi recomendador neuronal para detectar sobreajuste, si entrenamiento tiene ejemplos positivos y negativos, pero validación solo positivos?»
+2. **Respuesta de la IA (reconstrucción simulada):** «Calcula la pérdida BCE de cada época utilizando las muestras disponibles en entrenamiento y validación. Grafica ambas curvas y compáralas directamente. Si la pérdida de entrenamiento disminuye mientras la de validación aumenta, significa que el modelo está presentando sobreajuste y puedes utilizar esta diferencia para determinar cuándo detener el entrenamiento».
+3. **Cómo se sospechó:** al revisar la composición de las particiones se identificó que entrenamiento contiene 426 interacciones positivas y 1.014 negativas, mientras que validación contiene únicamente 51 positivas. Aunque ambas pérdidas se calculen mediante Binary Cross-Entropy (BCE), sus valores no constituyen evaluaciones equivalentes; la divergencia entre las curvas no demuestra por sí sola sobreajuste.
+4. **Evidencia (experimento):** `data/m3_recomendacion/processed/train.csv`, `data/m3_recomendacion/processed/val.csv`, `m3_recomendacion/experiments/train.py` y `reports/figures/m3/fig_m3_14_train_val_positive_loss_original.png`. Durante el entrenamiento se observó que la BCE de entrenamiento disminuía mientras la BCE de validación sobre positivos aumentaba. Esta tendencia no puede atribuirse exclusivamente al sobreajuste, dadas las diferencias en la composición de las muestras.
+5. **Corrección:** se conservó la BCE de validación sobre positivos como diagnóstico parcial, con su limitación explícita en el código y la figura. Se mantuvo NDCG@3 como criterio de selección y parada temprana: mejor NDCG@3 de 0,7423 en la época 5 y parada en la época 20, con paciencia de 15 épocas. La selección no dependió de comparar directamente ambas curvas BCE.
+6. **Lección:** una solución ejecutable puede conducir a interpretaciones metodológicas incorrectas. Antes de comparar pérdidas se debe revisar la composición de las muestras y el significado de cada medición. En un sistema de recomendación, NDCG@K permite evaluar la calidad del ordenamiento de los destinos relevantes.
