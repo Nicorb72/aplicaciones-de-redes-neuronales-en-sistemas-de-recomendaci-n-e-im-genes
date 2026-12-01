@@ -156,6 +156,26 @@ Prompts generales de la sesión (resumidos con fidelidad): (1) *"Actúa como pla
 6. **Lección:** una métrica agregada que promedia rutas con el mismo peso no resume el resultado; antes de afirmar que un modelo "no supera" a otro hay que comparar todas las métricas de la tabla, la partición `post_hueco` y el desglose por ruta.
 
 
+## Módulo 2 — Clasificación de conducción distractiva
+
+Herramienta: asistente de IA en VS Code, durante la revisión del Módulo 2 (noviembre de 2026).
+
+### H-M2-1. Confundir el alcance del caso de uso con la implementación de un sistema vehicular (categoría: Interpretación del enunciado / alcance)
+1. **Prompt:** «1. Caso de uso. Describe quién recibe la alerta, en qué momento, qué acción desencadena y qué restricciones impone el vehículo (cámara, cómputo disponible, latencia).»
+2. **Respuesta de la IA:** «La alerta temporal y la integración vehicular son propuestas, no funciones implementadas», y lo presenté como algo que impedía considerar completo el módulo.
+3. **Cómo se sospechó:** al releer el requisito, se observó que pide **describir** el caso de uso y sus restricciones; no exige implementar una cámara en vivo ni un sistema de alertas instalado en un vehículo.
+4. **Evidencia:** `docs/m2_informe_tecnico.md`, sección “Caso de uso y presupuesto de operación”, identifica al conductor como destinatario, describe la acción esperada y especifica cámara, procesamiento en borde y metas de latencia. El informe distingue esas decisiones de diseño para el piloto de las funciones del prototipo.
+5. **Corrección:** la ausencia de integración vehicular no incumple por sí sola el requisito académico de describir el caso de uso. Sí limita la preparación para una instalación real; son conclusiones distintas.
+6. **Lección:** antes de evaluar un requisito, hay que respetar su verbo y entregable. “Describir” no equivale a “implementar”; también hay que distinguir cumplimiento académico de preparación para producción.
+
+### H-M2-2. Tratar la falta temporal del checkpoint como incumplimiento del módulo (categoría: Interpretación del enunciado / reproducibilidad)
+1. **Prompt:** «5. Redes neuronales. Construye y compara: (a) una red convolucional diseñada y entrenada por ustedes desde cero, y (b) una red preentrenada con ajuste fino (transfer learning). Optimicen arquitectura, aumento de datos, regularización, optimizador y tasa de aprendizaje con un método de búsqueda justificado.»
+2. **Respuesta de la IA:** «El checkpoint no está publicado […] Para probar la demo desde un clon se debe entrenar primero o disponer del checkpoint», y lo incluí entre las razones para no considerar el módulo completo.
+3. **Cómo se sospechó:** el requisito pide construir, ajustar y comparar redes; no dice que los pesos entrenados deban publicarse. El README también documenta cómo entrenar el modelo.
+4. **Evidencia:** `m2_conduccion/run.py` guarda `models/m2_conduccion/best.pt` al terminar el entrenamiento. La ausencia del checkpoint en GitHub en el momento de aquella revisión afectaba la ejecución inmediata de la demo, no demostraba que faltara implementar la tarea. Desde entonces, `models/m2_conduccion/best.pt` está publicado con Git LFS en el repositorio.
+5. **Corrección:** debí describir la falta temporal del archivo como una limitación de distribución y reproducibilidad inmediata, no como incumplimiento del requisito de entrenamiento y comparación.
+6. **Lección:** hay que separar los requisitos funcionales de los artefactos opcionales de distribución, comprobar qué pide literalmente la rúbrica y fechar las observaciones que pueden cambiar con publicaciones posteriores.
+
 ## Módulo 3 — Sistema de recomendación
 
 Herramienta: ChatGPT, durante el desarrollo y la revisión del recomendador neuronal C5.
