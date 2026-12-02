@@ -2,7 +2,7 @@
 
 Formato APA 7.ª edición. El enunciado exige que cada referencia exista, se pueda verificar y esté citada en el texto: una referencia inexistente se penaliza. Cada entrada indica **dónde se usa** y **cómo se verificó**. Quien agregue una referencia debe abrirla (DOI, página de la revista o texto oficial) antes de incluirla, y si no puede, ponerla en "Pendientes de verificación", no en la lista.
 
-Estado: las secciones 1 y 2 cubren el Módulo 1. Las Personas 3 y 4 deben agregar las referencias de M2 y M3 en la sección 3.
+Estado: las secciones 1 y 2 cubren el Módulo 1 y la 3 los Módulos 2 y 3.
 
 ## 1. Referencias del Módulo 1
 
@@ -70,4 +70,28 @@ Pendiente de la Persona 1 (según su nota): confirmar los Decretos 1373 de 2007 
 
 ## 3. Referencias de los Módulos 2 y 3
 
-Pendiente de las Personas 3 y 4. El Módulo 2 tiene su propio informe en `docs/m2_informe_tecnico.md`; sus referencias deben consolidarse aquí con el mismo criterio de verificación.
+Redactadas por la Persona 2 a pedido del equipo. Cada una se verificó el 2026-12-01 en Crossref, DataCite o la página de la conferencia. Las Personas 3 y 4 deben confirmar que cada una se cita en el texto de su informe y quitar las que no usen. Si su informe usa otra fuente, debe entrar a esta lista con el mismo criterio de verificación.
+
+### 3.1 Módulo 2
+
+* Afridi, A. S., Kafy, A., Moon, N. N., & Shakil, M. S. (2025). A multi-class driver behavior dataset for real-time detection and road safety enhancement. *Data in Brief, 60*, Article 111529. https://doi.org/10.1016/j.dib.2025.111529
+  *Se usa en:* descripción del conjunto de datos (`docs/m2_informe_tecnico.md`, sección "Datos y construcción"). *Verificada* en Crossref (autores, título, revista, volumen y número de artículo).
+* Afridi, A. S., Kafy, A., Moon, N. N., & Shakil, M. S. (2024). *Multi-class driver behavior image dataset* (Version 1) [Conjunto de datos]. Mendeley Data. https://doi.org/10.17632/mzb4b6dff3.1
+  *Se usa en:* los archivos del módulo (7.286 imágenes en 5 clases). *Verificada* en DataCite (título, autores, año de publicación 2024, editor).
+* He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In *2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 770–778). IEEE. https://doi.org/10.1109/CVPR.2016.90
+  *Se usa en:* la ResNet-18 de transferencia. *Verificada* en Crossref.
+* Ioffe, S., & Szegedy, C. (2015). Batch normalization: Accelerating deep network training by reducing internal covariate shift. In *Proceedings of the 32nd International Conference on Machine Learning* (pp. 448–456). PMLR. https://proceedings.mlr.press/v37/ioffe15.html
+  *Se usa en:* la normalización por lotes de la CNN propia y de la ResNet. *Verificada* en la página de PMLR.
+* Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., & Batra, D. (2017). Grad-CAM: Visual explanations from deep networks via gradient-based localization. In *2017 IEEE International Conference on Computer Vision (ICCV)* (pp. 618–626). IEEE. https://doi.org/10.1109/ICCV.2017.74
+  *Se usa en:* el mapa de interpretabilidad. *Verificada* en Crossref.
+* State Farm. (s. f.). *State Farm distracted driver detection* [Competición de datos]. Kaggle. https://www.kaggle.com/competitions/state-farm-distracted-driver-detection/data
+  *Se usa en:* la nota sobre la posible procedencia de la serie de 640 × 480 (`docs/m2_informe_tecnico.md`). El enlace es el que cita el informe de M2. No se confirmó el año ni el editor en la página; por eso va con "s. f.".
+
+### 3.2 Módulo 3
+
+* Järvelin, K., & Kekäläinen, J. (2002). Cumulated gain-based evaluation of IR techniques. *ACM Transactions on Information Systems, 20*(4), 422–446. https://doi.org/10.1145/582415.582418
+  *Se usa en:* la métrica NDCG@3. *Verificada* en Crossref.
+* Koren, Y., Bell, R., & Volinsky, C. (2009). Matrix factorization techniques for recommender systems. *Computer, 42*(8), 30–37. https://doi.org/10.1109/MC.2009.263
+  *Se usa en:* el filtrado colaborativo por factorización (8 factores latentes). *Verificada* en Crossref.
+* Mehra, A. (s. f.). *Travel recommendation dataset (India travel recommender system dataset)* [Conjunto de datos]. Kaggle. https://www.kaggle.com/datasets/amanmehra23/travel-recommendation-dataset
+  *Se usa en:* los datos del módulo. Es la referencia que da `m3_recomendacion/README.md` (sección 16). Ese README advierte que la fecha de publicación y la descripción de cómo se generaron los datos (reales o sintéticos) **deben confirmarse en la ficha original** antes de fijar esta referencia.

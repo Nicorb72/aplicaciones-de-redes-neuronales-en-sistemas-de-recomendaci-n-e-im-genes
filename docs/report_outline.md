@@ -21,11 +21,11 @@ El reporte técnico se publica como entrada de blog (enunciado, sección Entrega
 | 6 | Módulo 1: modelos | Ingenuo estacional, GLM Poisson, MLP, GRU, pérdida Poisson, cabeza P90, búsqueda | `m1_demanda/README.md`, `docs/math_foundations.md` §1 a §6, `docs/m1_discusion_y_flota.md` sec. 1 | Persona 2 |
 | 7 | Módulo 1: resultados | MASE, MAE, RMSE, pinball y cobertura; error por horizonte, por ruta y en `post_hueco` | `reports/tables/m1_comparacion.csv`, `m1_error_tramos.csv`, `m1_horizonte_*.csv` | Persona 2 |
 | 8 | Módulo 1: preguntas de negocio | Flota y vehículos por día, conductores, sensibilidad ±10 %, valor del pronóstico, temporada alta, flota propia/arrendada/convenio | `docs/m1_discusion_y_flota.md` sec. 3, `m1_sensibilidad.csv`, `m1_valor_pronostico.csv`, `m1_temporada_alta.csv` | Persona 2 |
-| 9 | Módulo 1: discusión y aprendizajes | ¿Qué aportó la red frente al GLM?; lista de aprendizajes | `docs/m1_discusion_y_flota.md` sec. 2. **Falta la lista de aprendizajes por problema** | Persona 2 |
+| 9 | Módulo 1: discusión y aprendizajes | ¿Qué aportó la red frente al GLM?; lista de aprendizajes | `docs/m1_discusion_y_flota.md` sec. 2 y sec. 4 (lista de aprendizajes) | Persona 2 |
 | 10 | Módulo 2: conducción distractiva | Datos, división sin fuga, modelos, política de alertas, Grad-CAM, discusión | `docs/m2_informe_tecnico.md` | Persona 3 |
 | 11 | Módulo 3: recomendación | Datos, popularidad y filtrado colaborativo, recomendador neuronal, NDCG@3, discusión | `m3_recomendacion/README.md` | Persona 4 |
 | 12 | Aplicación web y repositorio | Cómo levantar la app con un comando, modelos guardados, semillas, demo en menos de 2 minutos, prueba en un clon limpio | `README.md`, `Makefile`, `app/` | Persona 5 |
-| 13 | Ética | Datos, privacidad, sesgos, riesgos por módulo | `docs/ethics.md` (M1 completo; M2 y M3 pendientes) | Cada módulo |
+| 13 | Ética | Datos, privacidad, sesgos, riesgos por módulo | `docs/ethics.md` (M1, M2 y M3 redactados; M2 y M3 por revisar por sus responsables) | Cada módulo |
 | 14 | Uso de IA | Principales prompts y discusión de su impacto | `docs/ai_usage.md` | Todos |
 | 15 | Cacería de la alucinación | Al menos 5 hallazgos, uno por módulo y 3 categorías, con prompt literal y evidencia | `docs/hallucination_hunt.md` (**falta pegar los prompts literales** en las entradas H-M1-5 a H-M1-17) | Todos |
 | 16 | Referencias | Lista APA verificada | `docs/references.md` | Todos |
@@ -49,8 +49,8 @@ El reporte técnico se publica como entrada de blog (enunciado, sección Entrega
 ## Pendientes que bloquean la entrega del informe
 
 * Pegar los prompts **literales** en la cacería de la alucinación (el enunciado los exige).
-* Redactar la lista de aprendizajes de cada módulo.
-* Completar las partes de M2 y M3 en `docs/ethics.md` y `docs/references.md`.
+* Redactar la lista de aprendizajes de M2 y M3 (la de M1 está en `docs/m1_discusion_y_flota.md`, sec. 4).
+* Revisar las partes de M2 y M3 de `docs/ethics.md` y `docs/references.md`: confirmar que cada referencia se cite en el texto.
 * Confirmar las páginas finales de dos referencias y las normas de la tabla de pendientes de `docs/references.md`.
 * Numerar figuras y tablas, y verificar que cada una se cite en el texto.
 * Enlaces al repositorio, a la aplicación publicada y al video promocional.

@@ -92,3 +92,20 @@ Esto implica que casi todo el capital inmovilizado extra se concentra en el corr
 * El plan híbrido (media en días base, P90 en temporada alta) se propone por la concentración de pasajeros sin atender en alta, pero **no se simuló**.
 * Las figuras jurídicas de arrendamiento de vehículos y de convenio entre empresas de transporte intermunicipal no se verificaron contra el Decreto 1079 de 2015 ni otra norma; deben revisarse con el área jurídica antes de contratar.
 * La Ley 2101 se verificó en su texto oficial (art. 3). Sigue pendiente confirmar si Colombia ratificó el Convenio 153 de la OIT, cuyo máximo de 9 h de conducción se usa como referencia (ver `configs/m1_operacion.yaml`).
+
+## 4. Aprendizajes del Módulo 1
+
+Lista pedida por el enunciado. Cada punto nació de un problema concreto del proceso.
+
+1. **Una sola métrica no resume una comparación.** Con MASE el GLM gana; con MAE, RMSE y pinball ganan las redes; en `post_hueco` vuelve a ganar el GLM; por ruta hay diferencias de más de 0,3 de MASE. Hay que mirar todas las métricas, todas las particiones y el desglose por ruta antes de decir que un modelo supera a otro (H-M1-17).
+2. **Con pocos datos, el modelo pequeño es muy fuerte.** Diez series, unos 900 días de entrenamiento y una señal dominada por el calendario le dan ventaja a un GLM de 580 parámetros frente a redes de 100.000 a 345.000. No se demostró la causa; la curva de aprendizaje y un híbrido GLM más red la comprobarían.
+3. **La validación se desgasta al elegir sobre ella.** Las redes ganan en validación (0,836 a 0,847 frente a 0,957 del GLM) porque se eligieron ahí; en prueba no mantienen la ventaja. La dispersión entre semillas (0,013 a 0,021) es del tamaño de las diferencias que se querían medir.
+4. **El presupuesto de búsqueda es el esfuerzo acumulado**, no el de la última corrida: 46 configuraciones del MLP y 41 de la GRU frente a 1 del GLM (H-M1-16). Ampliar la ventana después de ver los resultados de la primera búsqueda es una decisión que hay que declarar.
+5. **El entorno de producción limita el diseño.** La ventana máxima de 84 días la fija el historial continuo disponible en el origen de producción (89 días); 90 o más días dejarían a todas las rutas con el pronóstico de respaldo (H-M1-14).
+6. **En flota con ida y regreso, el ciclo es el máximo de los dos sentidos, no la suma**, porque un vehículo que va tiene que volver. Y el plan con la demanda real (oráculo) no es el más barato cuando la ocupación objetivo es menor que 1 (H-M1-10).
+7. **Los conteos están sobredispersados.** Por eso la media se entrena con pérdida de Poisson como cuasi-verosimilitud y el P90 con una cabeza de cuantil aparte. Aun así el P90 de las redes cubre 0,81 a 0,84 y no 0,90: la cabeza no está calibrada. Calibrarla sobre validación es un paso pendiente.
+8. **Los costos supuestos deciden la recomendación.** Con 30.000 COP por pasajero sin atender, planear con la media sale más barato pero deja entre 56 % y 80 % más pasajeros sin atender; con costos mayores la comparación cambia. Por eso se entrega el barrido de costos.
+9. **La demanda está censurada por la oferta.** Quien no consigue silla no aparece en los datos, y los pasajeros de origen no miden la ocupación real. Los picos quedan subestimados justo donde falta capacidad.
+10. **Reproducir un entrenamiento exige fijar la versión de PyTorch.** En CPU, con PyTorch 2.15.0, la misma semilla da resultados idénticos en un entorno nuevo. Con PyTorch 2.10.0 cambia el MASE en la segunda cifra decimal. La GPU de Apple (`mps`) fue 3 veces más lenta y no reproducía la misma semilla, por eso el dispositivo por defecto es CPU (H-M1-18).
+11. **Una fuente sin abrir no es una fuente verificada.** La Ley 2101 se usó durante semanas apoyada en fuentes secundarias hasta poder abrir su texto oficial (art. 3); la ratificación del Convenio 153 de la OIT por Colombia sigue sin confirmarse (H-M1-6).
+12. **Las afirmaciones de la IA se comprueban contra los datos.** Una fecha leída de una figura, un conteo de errores desactualizado y una cifra estimada de memoria resultaron equivocados (H-M1-13, H-M1-15, H-M1-18).

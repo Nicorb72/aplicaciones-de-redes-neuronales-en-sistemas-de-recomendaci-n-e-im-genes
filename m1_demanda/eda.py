@@ -495,7 +495,7 @@ def main(argv=None):
     ida_reg.to_csv(tablas / "m1_ida_vs_regreso.csv", index=False)
 
     resumen.update({"varianza_descomposicion_pct": var_desc, **extra})
-    (tablas / "m1_resumen_eda.json").write_text(json.dumps(resumen, indent=2, ensure_ascii=False))
+    (tablas / "m1_resumen_eda.json").write_text(json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
     pd.set_option("display.width", 220, "display.max_colwidth", 70)
     print(hip.to_string(index=False))
     print(json.dumps(resumen, indent=2, ensure_ascii=False))
