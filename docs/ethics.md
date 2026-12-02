@@ -47,7 +47,7 @@ Las cifras salen de `reports/tables/` y de `docs/m1_discusion_y_flota.md`. Las n
 
 ### 6. Uso de inteligencia artificial
 
-El uso de IA en este módulo, incluidos los errores que cometió y cómo se detectaron, está en `docs/ai_usage.md` y `docs/hallucination_hunt.md` (H-M1-5 a H-M1-17 para la Persona 2).
+El uso de IA en este módulo, incluidos los errores que cometió y cómo se detectaron, está en `docs/ai_usage.md` y `docs/hallucination_hunt.md` (H-M1-5 a H-M1-18 para la Persona 2).
 
 ## Módulo 2: clasificación de imágenes de conducción
 

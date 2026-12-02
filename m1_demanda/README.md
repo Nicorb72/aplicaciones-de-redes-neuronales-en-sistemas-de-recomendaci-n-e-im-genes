@@ -45,7 +45,7 @@ No reentrena, no usa internet y carga solo de `models/m1_demanda/`. Ejemplo para
 `tests/fixtures/m1_forecast_ejemplo.csv` (+ `_attrs.json`). Pruebas del contrato: `tests/test_m1_contrato.py`.
 
 ## Modelos (Persona 2)
-Entorno: Python 3.12 en `.venv` (`uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt`); PyTorch 2.15.0. Dispositivo por defecto: **CPU** (medido: MPS es 3 veces más lento y no reproduce la misma semilla; `reports/tables/m1_benchmark_dispositivo.csv`).
+Entorno: Python 3.12 en `.venv` (`uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt`); PyTorch 2.15.0. Para reentrenar usa `requirements.txt` (PyTorch 2.15.0): con esas versiones la misma semilla da exactamente los mismos resultados registrados; con PyTorch 2.10.0 (el entorno de la app) el MASE cambia en la segunda cifra decimal (H-M1-18). Las demostraciones, la app y las tablas derivadas de los pesos guardados funcionan con ambos. Dispositivo por defecto: **CPU** (medido: MPS es 3 veces más lento y no reproduce la misma semilla; `reports/tables/m1_benchmark_dispositivo.csv`).
 
 Todos los modelos pronostican 30 días con **el mismo protocolo**: mismas particiones, ventanas sin fuga y métricas (MAE, RMSE, MASE, error por horizonte, cobertura del P90, pérdida cuantílica) con origen rodante. Solo se usan variables conocidas 30 días antes: el historial hasta el día anterior al origen y el calendario (festivos, puentes, temporadas y elecciones se fijan por ley).
 

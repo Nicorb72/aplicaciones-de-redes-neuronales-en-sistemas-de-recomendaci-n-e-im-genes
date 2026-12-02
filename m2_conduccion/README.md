@@ -23,9 +23,11 @@ Los datos preparados se distribuyen en `data/m2_conduccion/processed`. La carpet
 
 ## Reproducción del experimento
 
+Usa `--device cpu`. Con `--device auto` en un Mac el entrenamiento falla con `Adaptive pool MPS: input sizes must be divisible by output sizes`. La primera vez, el entrenamiento descarga los pesos de ResNet-18 de ImageNet (unos 45 MB, los baja `torchvision`), por lo que necesita internet.
+
 ```powershell
-python -m m2_conduccion.run --mode train --reuse-data --device auto
-python -m m2_conduccion.run --mode stability --reuse-data --device auto
+python -m m2_conduccion.run --mode train --reuse-data --device cpu
+python -m m2_conduccion.run --mode stability --reuse-data --device cpu
 python -m m2_conduccion.run --mode audit-crops --reuse-data
 python -m m2_conduccion.run --mode alert-review --reuse-data
 ```
