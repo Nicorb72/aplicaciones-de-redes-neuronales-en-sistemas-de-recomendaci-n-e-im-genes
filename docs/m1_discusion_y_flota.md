@@ -91,4 +91,4 @@ Esto implica que casi todo el capital inmovilizado extra se concentra en el corr
 * Los pasajeros de origen no miden la ocupación real ni la demanda perdida por falta de sillas (`m1_censura_indicios.csv`): el pico real puede ser mayor.
 * El plan híbrido (media en días base, P90 en temporada alta) se propone por la concentración de pasajeros sin atender en alta, pero **no se simuló**.
 * Las figuras jurídicas de arrendamiento de vehículos y de convenio entre empresas de transporte intermunicipal no se verificaron contra el Decreto 1079 de 2015 ni otra norma; deben revisarse con el área jurídica antes de contratar.
-* El Convenio 153 de la OIT y la Ley 2101 siguen pendientes de verificación en su texto oficial (ver `configs/m1_operacion.yaml`).
+* La Ley 2101 se verificó en su texto oficial (art. 3). Sigue pendiente confirmar si Colombia ratificó el Convenio 153 de la OIT, cuyo máximo de 9 h de conducción se usa como referencia (ver `configs/m1_operacion.yaml`).

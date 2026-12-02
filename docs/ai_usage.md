@@ -32,6 +32,6 @@ Trece errores concretos y verificables, con su evidencia y corrección, en `docs
 ### Limitaciones y lo que la persona debe revisar por sí misma
 
 * Los parámetros marcados `[S]` en `configs/m1_operacion.yaml` (capacidades, tiempos de viaje, ocupación, costos) son **supuestos**, no datos; cualquier cifra de costos que se cite depende de ellos.
-* El texto oficial de la Ley 2101 de 2021 no se pudo abrir desde el equipo de desarrollo; los escalones (47, 46, 44 y 42 h) coinciden en seis fuentes secundarias y falta contrastarlos con el artículo 3.
+* El texto oficial de la Ley 2101 de 2021 se contrastó el 2026-12-01 en Función Pública: el artículo 3 confirma los escalones de 47, 46, 44 y 42 h. Antes de eso solo se había verificado en fuentes secundarias.
 * Colombia no figura entre los Estados que ratificaron el Convenio 153 de la OIT en las fuentes consultadas; el máximo de 9 h de conducción se usa como referencia.
 * La persona debe poder explicar en vivo cada decisión; el plan (`docs/plan_persona2.md`) y `docs/math_foundations.md` están escritos con ese fin.

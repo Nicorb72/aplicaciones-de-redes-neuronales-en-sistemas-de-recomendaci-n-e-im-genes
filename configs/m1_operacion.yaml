@@ -64,11 +64,12 @@ workday:
   # Ley 2101 de 2021 (15-jul-2021), reducción gradual: 47 h desde el 15-jul-2023, 46 h desde el
   # 15-jul-2024, 44 h desde el 15-jul-2025 y 42 h desde el 15-jul-2026. Antes: 48 h (Código
   # Sustantivo del Trabajo, art. 161).
-  # Estado de verificación (2026-11-22): los escalones y fechas coinciden en 6 fuentes secundarias
-  # (funlam.edu.co, segurossura.com.co, elespectador.com 15-jul-2026, gerencie.com, hklaw.com,
-  # yahoo noticias). El texto oficial (funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166506
-  # y secretariasenado.gov.co/senado/basedoc/ley_2101_2021.html) NO se pudo abrir desde este equipo
-  # (error de certificado / tiempo de espera). PENDIENTE: contrastar el art. 3 con el texto oficial.
+  # Verificado en el texto oficial (Función Pública, Gestor Normativo, consultado 2026-12-01):
+  # https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166506
+  # El art. 3 dice: a los 2 años de la vigencia 47 h, a los 3 años 46 h, y desde el cuarto año se reducen
+  # 2 h cada año hasta llegar a 42 h; con vigencia desde el 15-jul-2021 resultan los escalones de abajo.
+  # El art. 2 (nuevo art. 161 del CST) fija 42 h como máximo y permite distribuirlas en 5 o 6 días.
+  # Nota: el art. 3 dice que el empleador "podrá" implementar la reducción de forma gradual.
   jornada_semanal_h:
     - {desde: "2021-01-01", horas: 48}
     - {desde: "2023-07-15", horas: 47}
